@@ -4,6 +4,9 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
+import com.example.microservices.customer_microservice.exceptions.CustomerNotFoundException;
+
+import jakarta.ws.rs.NotFoundException;
 import lombok.RequiredArgsConstructor;
 
 @Service
@@ -21,7 +24,7 @@ public class CustomerService {
         return repository
                 .findById(customerId)
                 .map(mapper::toCustomerResponse)
-                .orElseThrow();
+                .orElseThrow(() -> new CustomerNotFoundException(String.format("Customer with id %s not found", customerId)));
     }
 
     public List<CustomerResponse> getCustomers() {

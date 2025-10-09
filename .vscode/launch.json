@@ -31,6 +31,16 @@
             "projectName": "customer-microservice",
             "args": "",
             "envFile": "${workspaceFolder}/.env"
+        },
+        {
+            "type": "java",
+            "name": "Spring Boot-ProductMicroserviceApplication<product-microservice>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.example.microservices.product_microservice.ProductMicroserviceApplication",
+            "projectName": "product-microservice",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
         }
     ]
 }
